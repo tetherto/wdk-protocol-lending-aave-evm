@@ -700,4 +700,33 @@ describe('AaveProtocolEvm', () => {
         .rejects.toThrow("'account' must be a valid address (not zero address).")
     })
   })
+
+  describe('with an ethers provider already built by the wallet manager', () => {
+    // Since @tetherto/wdk-wallet-evm 1.0.0-beta.19, WalletManagerEvm builds one ethers provider and
+    // passes it to all its accounts through 'account._config.provider'.
+    test('should reuse the provider and return the account data', async () => {
+      const sharedProvider = { getNetwork: jest.fn().mockResolvedValue({ chainId: 1n }) }
+
+      account._config = { ...account._config, provider: sharedProvider }
+
+      protocol = new AaveProtocolEvm(account)
+
+      getUserAccountDataMock.mockReset().mockResolvedValueOnce([0n, 1n, 2n, 3n, 4n, 5n])
+
+      const accountData = await protocol.getAccountData()
+
+      expect(sharedProvider.getNetwork).toHaveBeenCalled()
+
+      expect(getUserAccountDataMock).toHaveBeenCalledWith(ADDRESS)
+
+      expect(accountData).toEqual({
+        totalCollateralBase: 0n,
+        totalDebtBase: 1n,
+        availableBorrowsBase: 2n,
+        currentLiquidationThreshold: 3n,
+        ltv: 4n,
+        healthFactor: 5n
+      })
+    })
+  })
 })
