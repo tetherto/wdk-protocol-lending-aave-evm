@@ -29,10 +29,10 @@
   },
   "dependencies": {
     "@bgd-labs/aave-address-book": "4.33.0",
-    "@tetherto/wdk-wallet": "1.0.0-beta.13",
-    "@tetherto/wdk-wallet-evm": "1.0.0-beta.15",
-    "@tetherto/wdk-wallet-evm-erc-4337": "1.0.0-beta.11",
-    "bare-node-runtime": "^1.5.2",
+    "@tetherto/wdk-wallet": "1.0.0-beta.28",
+    "@tetherto/wdk-wallet-evm": "1.0.0-beta.29",
+    "@tetherto/wdk-wallet-evm-erc-4337": "1.0.0-beta.29",
+    "bare-wdk-runtime": "^3.0.2",
     "ethers": "6.17.0"
   },
   "devDependencies": {
